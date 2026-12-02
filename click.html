@@ -147,7 +147,7 @@ transition:opacity .28s,transform .28s;z-index:300;white-space:nowrap;}
   <span style="color:#ddd;">›</span>
   <h1 class="nav-title" style="margin:0;">🖱️ 클릭 속도 테스트</h1>
 </div>
-<div class="pb" id="pb"><img class="game-icon" src="images/icon-click.webp" alt="클릭 속도 테스트 아이콘" width="200" height="200" style="--gi:#ff4f8b">🏅 내 최고 기록: <b id="pb-val">-</b></div>
+<div class="pb" id="pb"><img class="game-icon" src="images/icon-click.webp" alt="클릭 속도 테스트 아이콘" width="200" height="200" style="--gi:#ff4f8b"><img class="ui-ic" src="images/ui-trophy.webp" alt="" width="128" height="128"> 내 최고 기록: <b id="pb-val">-</b></div>
 <script>
 function bgBest(id,unit,lower){const k="bg_best_"+id,el=document.getElementById("pb-val");let v=null;try{v=localStorage.getItem(k)}catch(e){}const show=()=>{el.textContent=v==null?"아직 없어요":v+unit};show();return n=>{const c=v==null?null:parseFloat(v);if(c==null||(lower?n<c:n>c)){v=String(n);try{localStorage.setItem(k,v)}catch(e){}show();return c!=null}return false}}
 const pbSave=bgBest("click","CPS",false);
@@ -157,7 +157,7 @@ const pbSave=bgBest("click","CPS",false);
 
   <div class="time-bar-wrap">
     <div class="time-label">
-      <span>⏱ 남은 시간</span>
+      <span><img class="ui-ic" src="images/ui-timer.webp" alt="" width="128" height="128"> 남은 시간</span>
       <strong id="time-display">5.0s</strong>
     </div>
     <div class="bar-bg"><div class="bar-fill" id="bar" style="width:100%;"></div></div>
@@ -173,7 +173,7 @@ const pbSave=bgBest("click","CPS",false);
       <div class="stat-value" id="stat-cps">0</div>
     </div>
     <div class="stat-box">
-      <div class="stat-label">🏆 최고</div>
+      <div class="stat-label"><img class="ui-ic" src="images/ui-trophy.webp" alt="" width="128" height="128"> 최고</div>
       <div class="stat-value" id="stat-best">-</div>
     </div>
   </div>
@@ -297,7 +297,7 @@ function endGame(){
   cpsEl.textContent = cps;
   barEl.style.width = '0%';
   zone.className = 'click-zone done';
-  emojiEl.textContent = '🏆';
+  emojiEl.innerHTML = '<img class="start-icon" src="images/ui-trophy.webp" alt="" width="128" height="128" style="--gi:#ffd84f">';
   textEl.textContent  = clicks + '번!';
   subEl.textContent   = '';
   resCPS.textContent  = cps;

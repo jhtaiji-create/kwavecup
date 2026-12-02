@@ -110,7 +110,7 @@ body{font-family:'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;bac
   <span style="color:#ddd;">›</span>
   <span class="nav-title">🐾 강아지 카드 짝맞추기</span>
 </div>
-<div class="pb" id="pb"><img class="game-icon" src="images/icon-card.webp" alt="카드 짝맞추기 아이콘" width="200" height="200" style="--gi:#a78bfa">🏅 내 최고 기록: <b id="pb-val">-</b></div>
+<div class="pb" id="pb"><img class="game-icon" src="images/icon-card.webp" alt="카드 짝맞추기 아이콘" width="200" height="200" style="--gi:#a78bfa"><img class="ui-ic" src="images/ui-trophy.webp" alt="" width="128" height="128"> 내 최고 기록: <b id="pb-val">-</b></div>
 <script>
 function bgBest(id,unit,lower){const k="bg_best_"+id,el=document.getElementById("pb-val");let v=null;try{v=localStorage.getItem(k)}catch(e){}const show=()=>{el.textContent=v==null?"아직 없어요":v+unit};show();return n=>{const c=v==null?null:parseFloat(v);if(c==null||(lower?n<c:n>c)){v=String(n);try{localStorage.setItem(k,v)}catch(e){}show();return c!=null}return false}}
 const pbSave=bgBest("card","초",true);
@@ -122,9 +122,9 @@ const pbSave=bgBest("card","초",true);
   <p class="hero-sub">❤️ 같은 동물 카드를 찾아 모두 짝을 맞춰보세요! ❤️</p>
 </div>
 <div class="stats">
-  <div class="stat-card"><div class="stat-icon pink">⏱</div><div class="stat-text"><div class="stat-label">시간</div><div class="stat-value" id="timer">0:00</div></div></div>
-  <div class="stat-card"><div class="stat-icon blue">⭐</div><div class="stat-text"><div class="stat-label">시도</div><div class="stat-value" id="moves">0</div></div></div>
-  <div class="stat-card"><div class="stat-icon green">✅</div><div class="stat-text"><div class="stat-label">맞춘 개수</div><div class="stat-value" id="matched">0/8</div></div></div>
+  <div class="stat-card"><div class="stat-icon pink"><img class="ui-ic" src="images/ui-timer.webp" alt="" width="128" height="128"></div><div class="stat-text"><div class="stat-label">시간</div><div class="stat-value" id="timer">0:00</div></div></div>
+  <div class="stat-card"><div class="stat-icon blue"><img class="ui-ic" src="images/ui-star.webp" alt="" width="128" height="128"></div><div class="stat-text"><div class="stat-label">시도</div><div class="stat-value" id="moves">0</div></div></div>
+  <div class="stat-card"><div class="stat-icon green"><img class="ui-ic" src="images/ui-trophy.webp" alt="" width="128" height="128"></div><div class="stat-text"><div class="stat-label">맞춘 개수</div><div class="stat-value" id="matched">0/8</div></div></div>
 </div>
 <button class="play-btn" onclick="resetGame()">▶ 새 게임 시작</button>
 <div class="grid-wrap"><div class="grid" id="grid"></div></div>
@@ -153,10 +153,10 @@ const pbSave=bgBest("card","초",true);
 </div>
 <div class="overlay" id="overlay">
   <div class="modal">
-    <span class="modal-trophy">🏆</span>
+    <span class="modal-trophy"><img src="images/ui-trophy.webp" alt="" width="128" height="128"></span>
     <h2>모두 찾았어요!</h2>
     <div class="modal-stats">
-      <div class="modal-stat"><div class="ms-label">⏱ 시간</div><div class="ms-value" id="res-time">-</div></div>
+      <div class="modal-stat"><div class="ms-label"><img class="ui-ic" src="images/ui-timer.webp" alt="" width="128" height="128"> 시간</div><div class="ms-value" id="res-time">-</div></div>
       <div class="modal-stat"><div class="ms-label">🔄 시도</div><div class="ms-value" id="res-moves">-</div></div>
     </div>
     <div class="rank-badge" id="rank-msg">⭐ 잘 하셨어요!</div>
