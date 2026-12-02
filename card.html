@@ -78,10 +78,12 @@ body{font-family:'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;bac
 .other-arrow{margin-left:auto;color:#ccc;}
 .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(8px);background:rgba(40,20,5,.85);color:#fff;padding:10px 22px;border-radius:50px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .28s,transform .28s;z-index:300;white-space:nowrap;}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.pb{width:100%;max-width:500px;margin:0 auto 10px;padding:8px 16px;font-size:13px;font-weight:700;color:var(--brown-m,#8a5a3c);text-align:center;}
+.pb b{color:var(--brown,#5a3419);}
 </style>
 </head>
 <body>
-<div class="ad-wrap" style="padding-top:12px;">
+<div class="ad-wrap" style="padding-top:12px;min-height:120px;margin-bottom:16px;">
   <!-- 애드센스 광고 코드 들어갈 자리 -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7807122304004914"
      crossorigin="anonymous"></script>
@@ -95,11 +97,17 @@ body{font-family:'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;bac
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
+</div>
 <div class="nav">
   <a href="index.html">🏠 홈</a>
   <span style="color:#ddd;">›</span>
   <span class="nav-title">🐾 강아지 카드 짝맞추기</span>
 </div>
+<div class="pb" id="pb">🏅 내 최고 기록: <b id="pb-val">-</b></div>
+<script>
+function bgBest(id,unit,lower){const k="bg_best_"+id,el=document.getElementById("pb-val");let v=null;try{v=localStorage.getItem(k)}catch(e){}const show=()=>{el.textContent=v==null?"아직 없어요":v+unit};show();return n=>{const c=v==null?null:parseFloat(v);if(c==null||(lower?n<c:n>c)){v=String(n);try{localStorage.setItem(k,v)}catch(e){}show();return c!=null}return false}}
+const pbSave=bgBest("card","초",true);
+</script>
 <div class="hero" style="max-width:520px;width:100%;">
   <div class="hero-dog">🐶</div>
   <div class="hero-bowl">🍖</div>
@@ -113,7 +121,15 @@ body{font-family:'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;bac
 </div>
 <button class="play-btn" onclick="resetGame()">▶ 새 게임 시작</button>
 <div class="grid-wrap"><div class="grid" id="grid"></div></div>
-<div class="ad-wrap" style="padding-top:16px;">
+<div class="other-games">
+  <div class="other-title">다른 게임도 해보세요 👇</div>
+  <div class="other-list">
+    <a class="other-item" href="reaction.html"><span class="other-icon">⚡</span><span class="other-name">반응속도 테스트</span><span class="other-arrow">›</span></a>
+    <a class="other-item" href="stroop.html"><span class="other-icon">🎨</span><span class="other-name">색깔 스트룹 테스트</span><span class="other-arrow">›</span></a>
+    <a class="other-item" href="click.html"><span class="other-icon">🖱️</span><span class="other-name">클릭 속도 테스트</span><span class="other-arrow">›</span></a>
+  </div>
+</div>
+<div class="ad-wrap" style="padding-top:24px;">
   <!-- 애드센스 광고 코드 들어갈 자리 -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7807122304004914"
      crossorigin="anonymous"></script>
@@ -127,13 +143,6 @@ body{font-family:'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;bac
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
-<div class="other-games">
-  <div class="other-title">다른 게임도 해보세요 👇</div>
-  <div class="other-list">
-    <a class="other-item" href="reaction.html"><span class="other-icon">⚡</span><span class="other-name">반응속도 테스트</span><span class="other-arrow">›</span></a>
-    <a class="other-item" href="stroop.html"><span class="other-icon">🎨</span><span class="other-name">색깔 스트룹 테스트</span><span class="other-arrow">›</span></a>
-    <a class="other-item" href="click.html"><span class="other-icon">🖱️</span><span class="other-name">클릭 속도 테스트</span><span class="other-arrow">›</span></a>
-  </div>
 </div>
 <div class="overlay" id="overlay">
   <div class="modal">
@@ -162,7 +171,7 @@ function syncStats(){document.getElementById('moves').textContent=moves;document
 function getRank(m,s){if(m<=14&&s<=30)return'⭐⭐⭐ 천재 강아지 탐정!';if(m<=20&&s<=60)return'⭐⭐ 훌륭한 기억력!';if(m<=30)return'⭐ 좋은 실력이에요!';return'🐾 연습하면 더 잘할 수 있어요!';}
 function buildGrid(){const grid=document.getElementById('grid');grid.innerHTML='';shuffle(EMOJIS).forEach(emoji=>{const card=document.createElement('div');card.className='card';card.dataset.emoji=emoji;card.innerHTML=`<div class="card-inner"><div class="card-face card-back"></div><div class="card-face card-front">${emoji}</div></div>`;card.addEventListener('click',()=>onFlip(card));grid.appendChild(card);});}
 function onFlip(card){if(locked)return;if(card.classList.contains('flipped')||card.classList.contains('matched'))return;if(!gameStarted){gameStarted=true;startTimer();}card.classList.add('flipped');flipped.push(card);if(flipped.length===2){moves++;syncStats();locked=true;const[a,b]=flipped;if(a.dataset.emoji===b.dataset.emoji){setTimeout(()=>{a.classList.add('matched');b.classList.add('matched');a.classList.remove('flipped');b.classList.remove('flipped');flipped=[];locked=false;matchedCount++;syncStats();if(matchedCount===8)onClear();},480);}else{setTimeout(()=>{a.classList.remove('flipped');b.classList.remove('flipped');flipped=[];locked=false;},900);}}}
-function onClear(){stopTimer();document.getElementById('res-time').textContent=fmt(seconds);document.getElementById('res-moves').textContent=moves+'번';document.getElementById('rank-msg').textContent=getRank(moves,seconds);setTimeout(()=>document.getElementById('overlay').classList.add('show'),350);}
+function onClear(){stopTimer();document.getElementById('res-time').textContent=fmt(seconds);document.getElementById('res-moves').textContent=moves+'번';document.getElementById('rank-msg').textContent=(pbSave(seconds)?'🎉 신기록! ':'')+getRank(moves,seconds);setTimeout(()=>document.getElementById('overlay').classList.add('show'),350);}
 function closeModal(){document.getElementById('overlay').classList.remove('show');resetGame();}
 function resetGame(){document.getElementById('overlay').classList.remove('show');stopTimer();flipped=[];matchedCount=0;moves=0;seconds=0;gameStarted=false;locked=false;document.getElementById('timer').textContent='0:00';syncStats();buildGrid();}
 function shareResult(){const txt=`🐾 강아지 카드 짝 맞추기\n⏱ ${fmt(seconds)} / 🔄 ${moves}번 시도\n${getRank(moves,seconds)}\n\n${location.href}`;navigator.clipboard.writeText(txt).then(()=>toast('📋 클립보드에 복사됐어요!')).catch(()=>prompt('복사하세요:',txt));}

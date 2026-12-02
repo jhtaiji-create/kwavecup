@@ -113,11 +113,13 @@ background:rgba(40,20,5,.85);color:#fff;padding:10px 22px;
 border-radius:50px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;
 transition:opacity .28s,transform .28s;z-index:300;white-space:nowrap;}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.pb{width:100%;max-width:500px;margin:0 auto 10px;padding:8px 16px;font-size:13px;font-weight:700;color:var(--brown-m,#8a5a3c);text-align:center;}
+.pb b{color:var(--brown,#5a3419);}
 </style>
 </head>
 <body>
 
-<div class="ad-wrap" style="padding-top:12px;">
+<div class="ad-wrap" style="padding-top:12px;min-height:120px;margin-bottom:16px;">
   <!-- 애드센스 광고 코드 들어갈 자리 -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7807122304004914"
      crossorigin="anonymous"></script>
@@ -131,12 +133,18 @@ transition:opacity .28s,transform .28s;z-index:300;white-space:nowrap;}
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
+</div>
 
 <div class="nav">
   <a href="index.html">🏠 홈</a>
   <span style="color:#ddd;">›</span>
-  <span class="nav-title">🖱️ 클릭 속도 테스트</span>
+  <h1 class="nav-title" style="margin:0;">🖱️ 클릭 속도 테스트</h1>
 </div>
+<div class="pb" id="pb">🏅 내 최고 기록: <b id="pb-val">-</b></div>
+<script>
+function bgBest(id,unit,lower){const k="bg_best_"+id,el=document.getElementById("pb-val");let v=null;try{v=localStorage.getItem(k)}catch(e){}const show=()=>{el.textContent=v==null?"아직 없어요":v+unit};show();return n=>{const c=v==null?null:parseFloat(v);if(c==null||(lower?n<c:n>c)){v=String(n);try{localStorage.setItem(k,v)}catch(e){}show();return c!=null}return false}}
+const pbSave=bgBest("click","CPS",false);
+</script>
 
 <div class="game-wrap">
 
@@ -206,6 +214,7 @@ transition:opacity .28s,transform .28s;z-index:300;white-space:nowrap;}
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
+</div>
 
 <div class="toast" id="toast"></div>
 
@@ -288,6 +297,7 @@ function endGame(){
   resRank.textContent = getRank(parseFloat(cps));
   resCard.style.display = 'block';
   btnRow.style.display  = 'flex';
+  if(pbSave(parseFloat(cps))) toast('🎉 신기록 달성!');
 }
 
 function getRank(cps){
