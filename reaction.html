@@ -188,7 +188,7 @@ const pbSave=bgBest("reaction","ms",true);
   </div>
 
   <div class="arena wait" id="arena" onclick="onArenaClick()">
-    <div class="arena-emoji" id="arena-emoji">⏳</div>
+    <div class="arena-emoji" id="arena-emoji"><img class="start-icon" src="images/icon-reaction.webp" alt="" width="200" height="200" style="--gi:#7dff5a"></div>
     <div class="arena-text" id="arena-text">탭해서 시작!</div>
     <div class="arena-sub" id="arena-sub">초록색이 되면 즉시 탭하세요</div>
   </div>
@@ -207,17 +207,17 @@ const pbSave=bgBest("reaction","ms",true);
     <div class="other-title">다른 게임도 해보세요 👇</div>
     <div class="other-list">
       <a class="other-item" href="stroop.html">
-        <span class="other-icon">🎨</span>
+        <span class="other-icon"><img src="images/icon-stroop.webp" alt="" width="200" height="200"></span>
         <span class="other-name">색깔 스트룹 테스트</span>
         <span class="other-arrow">›</span>
       </a>
       <a class="other-item" href="click.html">
-        <span class="other-icon">🖱️</span>
+        <span class="other-icon"><img src="images/icon-click.webp" alt="" width="200" height="200"></span>
         <span class="other-name">클릭 속도 테스트</span>
         <span class="other-arrow">›</span>
       </a>
       <a class="other-item" href="card.html">
-        <span class="other-icon">🐾</span>
+        <span class="other-icon"><img src="images/icon-card.webp" alt="" width="200" height="200"></span>
         <span class="other-name">강아지 카드 짝맞추기</span>
         <span class="other-arrow">›</span>
       </a>
@@ -266,7 +266,7 @@ const btnRow   = document.getElementById('btn-row');
 
 function setArena(s, emoji, text, sub){
   arena.className = 'arena ' + s;
-  emojiEl.textContent = emoji;
+  if(emoji==='⏳'){emojiEl.innerHTML='<img class="start-icon" src="images/icon-reaction.webp" alt="" width="200" height="200" style="--gi:#7dff5a">';}else{emojiEl.textContent = emoji;}
   textEl.textContent  = text;
   subEl.textContent   = sub;
   subEl.style.display = sub ? 'block' : 'none';
