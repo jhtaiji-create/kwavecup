@@ -3,389 +3,250 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="반응속도, 클릭속도, 색깔 스트룹, 카드 짝맞추기 등 무료 두뇌 게임 모음. 친구와 점수 비교해보세요!">
-<title>🎮 두뇌 게임 모음 | Brain Games</title>
+<title>두뇌 게임 모음 | Brain Games</title>
+<meta name="description" content="반응속도, 클릭속도, 색깔 스트룹, 카드 짝맞추기. 다운로드 없이 1분이면 끝나는 무료 두뇌 게임 모음. 기록을 세우고 친구와 비교해 보세요.">
+<link rel="canonical" href="https://kwave.rich-honey.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BRAIN GAMES">
+<meta property="og:title" content="BRAIN GAMES · 1분이면 끝나는 두뇌 도전">
+<meta property="og:description" content="반응속도, 클릭속도, 색깔 스트룹, 카드 짝맞추기. 무료로 바로 시작하세요.">
+<meta property="og:url" content="https://kwave.rich-honey.com/">
+<meta property="og:image" content="https://kwave.rich-honey.com/images/hero.webp">
+<meta name="theme-color" content="#1b0f28">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap" rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7807122304004914" crossorigin="anonymous"></script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Pretendard:wght@400;500;600;700;800&display=swap');
+/* VOICE: 밤하늘 마법 세계의 가볍고 재치 있는 두뇌 도전. 유아적이지 않게.
+   IDEA: 별빛 아케이드. 게임 카드가 밤하늘 아래 줄지어 선 오락기처럼 빛난다.
+   PICTURE: 히어로에 별, 궤도, 떠다니는 크리스털을 그린 SVG 밤하늘 (마스코트 확정 전 자리 비움).
+   COLOUR+TYPE: 기존 #1b0f28 밤보라 유지, 아쿠아 #5ee6f0 메인, 게임별 색은 카드 테두리만. Do Hyeon + Pretendard.
+   LAYOUT: 최대 1120px. 상단바, 낮은 히어로, PC 4열 / 모바일 2열 게임, 광고, 안내·FAQ, 푸터. */
+:root{
+  --bg:#1b0f28;--bg2:#241432;--panel:#2e1a3f;--line:rgba(255,255,255,.09);
+  --ink:#fff8f0;--dim:#cabfd6;--aqua:#5ee6f0;--peri:#8f9cff;
+  --coral:#ff6b4a;--yellow:#ffd23f;--mint:#4ecdc4;--violet:#a78bfa;
+  --r:20px;--max:1120px;color-scheme:dark
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,var(--bg) 0,var(--bg2) 100%) fixed;color:var(--ink);
+  font:16px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.display{font-family:"Do Hyeon",Pretendard,sans-serif;font-weight:400;letter-spacing:.01em}
 
-  :root{
-    --bg-deep: #1b0f28;
-    --bg-panel: #241432;
-    --bg-panel-2: #2e1a3f;
-    --coral: #ff6b4a;
-    --yellow: #ffd23f;
-    --mint: #4ecdc4;
-    --violet: #a78bfa;
-    --cream: #fff8f0;
-    --cream-dim: #cabfd6;
-  }
+/* 상단바 */
+.top{position:sticky;top:0;z-index:20;background:rgba(27,15,40,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:22px}
+.logo b{color:var(--aqua)}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;color:var(--dim);font-size:14px;padding:8px 12px;border-radius:999px}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--panel)}
 
-  *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+/* 히어로 */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;display:grid;align-content:center;min-height:clamp(280px,34vw,400px);padding-block:40px}
+.badge{justify-self:start;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--aqua);
+  background:rgba(94,230,240,.1);border:1px solid rgba(94,230,240,.3);padding:6px 12px;border-radius:999px}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 10px var(--aqua)}
+.hero h1{font-size:clamp(36px,5.4vw,58px);line-height:1.08;margin:14px 0 10px;text-wrap:balance;max-width:12em}
+.hero p{margin:0 0 24px;color:var(--dim);font-size:17px;max-width:34em}
+.cta{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;
+  background:var(--aqua);color:#10202a;font-weight:800;text-decoration:none;box-shadow:0 8px 28px rgba(94,230,240,.35);transition:transform .15s}
+.cta:hover{transform:translateY(-2px)}
+.cta:focus-visible,.card:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 
-  html{ scroll-behavior:smooth; }
+/* 게임 그리드 */
+section{padding:44px 0}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px}
+.head h2{font-size:28px;margin:0}
+.head span{color:var(--dim);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{--c:var(--aqua);display:flex;flex-direction:column;text-decoration:none;background:var(--panel);border-radius:var(--r);
+  border:1px solid var(--line);overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 12px 30px -10px var(--c)}
+.thumb{position:relative;aspect-ratio:1;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c) 45%,transparent),transparent 65%),#1d0f2b}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb svg{position:absolute;inset:22%;width:56%;height:56%}
+.tag{position:absolute;top:10px;left:10px;z-index:1;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(20,10,30,.75);color:var(--c)}
+.body{display:grid;gap:4px;padding:14px 16px 16px}
+.body h3{margin:0;font-size:21px}
+.body p{margin:0;color:var(--dim);font-size:14px;line-height:1.45}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:var(--dim)}
+.play{font-weight:800;color:var(--c)}
+.best{color:var(--yellow)}
 
-  body{
-    background:
-      radial-gradient(circle at 15% 0%, rgba(255,107,74,0.18), transparent 45%),
-      radial-gradient(circle at 85% 15%, rgba(78,205,196,0.14), transparent 40%),
-      var(--bg-deep);
-    color:var(--cream);
-    font-family:'Pretendard', -apple-system, sans-serif;
-    min-height:100vh;
-    padding-bottom:64px;
-    overflow-x:hidden;
-  }
+/* 광고 */
+.ad{margin:8px auto;max-width:var(--max);padding:0 20px;min-height:100px}
+.preview .ad{display:grid;place-items:center;min-height:120px}
+.preview .ad::before{content:"광고 영역 (애드센스 반응형)";display:grid;place-items:center;width:100%;height:120px;border:1px dashed var(--line);border-radius:12px;color:var(--dim);font-size:13px}
+.preview .ad ins{display:none!important}
 
-  /* ---------- HERO ---------- */
-  .hero{
-    position:relative;
-    padding:0;
-    text-align:center;
-    min-height:78vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:flex-end;
-    overflow:hidden;
-  }
+/* 안내 · FAQ */
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.how article{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.how h3{margin:0 0 6px;font-size:19px}
+.how p{margin:0;color:var(--dim);font-size:15px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+details p{margin:8px 0 0;color:var(--dim)}
 
-  .hero-bg{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    z-index:0;
-  }
+.share{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:24px;border-radius:var(--r);
+  background:linear-gradient(120deg,rgba(94,230,240,.14),rgba(143,156,255,.14));border:1px solid rgba(94,230,240,.25)}
+.share h2{font-size:26px;margin:0 0 6px}
+.share p{margin:0;color:var(--dim);max-width:36em}
 
-  .hero::after{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:linear-gradient(180deg, rgba(27,15,40,0) 35%, rgba(27,15,40,0.55) 65%, var(--bg-deep) 96%);
-    z-index:1;
-  }
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:16px}
 
-  .hero-content{
-    position:relative;
-    z-index:2;
-    padding:0 20px 34px;
-  }
-
-  .hero-badge{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    background:rgba(255,210,63,0.14);
-    border:1px solid rgba(255,210,63,0.45);
-    color:var(--yellow);
-    font-size:12.5px;
-    font-weight:700;
-    padding:6px 14px;
-    border-radius:999px;
-    letter-spacing:0.02em;
-    margin-bottom:16px;
-    backdrop-filter:blur(4px);
-  }
-
-  .hero-badge .dot{
-    width:6px; height:6px;
-    border-radius:50%;
-    background:var(--yellow);
-    box-shadow:0 0 8px var(--yellow);
-    animation:pulse 1.6s ease-in-out infinite;
-  }
-
-  @keyframes pulse{
-    0%,100%{ opacity:1; transform:scale(1); }
-    50%{ opacity:0.4; transform:scale(0.7); }
-  }
-
-  h1{
-    font-family:'Black Han Sans', sans-serif;
-    font-size:clamp(38px, 11vw, 56px);
-    line-height:1.08;
-    letter-spacing:0.01em;
-    color:var(--cream);
-    text-shadow:0 4px 24px rgba(0,0,0,0.55), 0 0 40px rgba(255,107,74,0.25);
-    margin-bottom:10px;
-  }
-
-  h1 .accent{
-    background:linear-gradient(90deg, var(--coral), var(--yellow) 55%, var(--mint));
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-  }
-
-  .hero-content p{
-    color:var(--cream-dim);
-    font-size:14.5px;
-    font-weight:600;
-    max-width:320px;
-    margin:0 auto;
-  }
-
-  /* ---------- SECTION LABEL ---------- */
-  .section-label{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    padding:0 20px;
-    margin:8px 0 16px;
-  }
-
-  .section-label .flame{ font-size:20px; }
-
-  .section-label h2{
-    font-family:'Black Han Sans', sans-serif;
-    font-size:19px;
-    letter-spacing:0.01em;
-    color:var(--cream);
-  }
-
-  .section-label .count{
-    margin-left:auto;
-    font-size:12px;
-    color:var(--cream-dim);
-    font-weight:600;
-    background:rgba(255,255,255,0.06);
-    padding:4px 10px;
-    border-radius:999px;
-  }
-
-  /* ---------- GAME GRID ---------- */
-  .grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:14px;
-    padding:0 20px;
-  }
-
-  @media (max-width:420px){
-    .grid{ grid-template-columns:1fr; }
-  }
-
-  .cab{
-    position:relative;
-    background:var(--bg-panel);
-    border-radius:20px;
-    padding:20px 18px 18px;
-    text-decoration:none;
-    color:inherit;
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-    border:1px solid rgba(255,255,255,0.06);
-    overflow:hidden;
-    transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
-  }
-
-  .cab::after{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.25) 100%);
-    pointer-events:none;
-  }
-
-  .cab:active{ transform:scale(0.97); }
-
-  .cab.glow-coral:hover{ border-color:rgba(255,107,74,0.55); box-shadow:0 0 0 1px rgba(255,107,74,0.25), 0 12px 28px -12px rgba(255,107,74,0.45); }
-  .cab.glow-mint:hover{ border-color:rgba(78,205,196,0.55); box-shadow:0 0 0 1px rgba(78,205,196,0.25), 0 12px 28px -12px rgba(78,205,196,0.45); }
-  .cab.glow-yellow:hover{ border-color:rgba(255,210,63,0.55); box-shadow:0 0 0 1px rgba(255,210,63,0.25), 0 12px 28px -12px rgba(255,210,63,0.45); }
-  .cab.glow-violet:hover{ border-color:rgba(167,139,250,0.55); box-shadow:0 0 0 1px rgba(167,139,250,0.25), 0 12px 28px -12px rgba(167,139,250,0.45); }
-
-  .cab-tag{
-    align-self:flex-start;
-    font-size:11px;
-    font-weight:800;
-    letter-spacing:0.02em;
-    padding:3px 9px;
-    border-radius:999px;
-    z-index:1;
-  }
-  .tag-hot{ background:rgba(255,107,74,0.18); color:var(--coral); }
-  .tag-new{ background:rgba(78,205,196,0.18); color:var(--mint); }
-  .tag-fun{ background:rgba(255,210,63,0.18); color:var(--yellow); }
-  .tag-brain{ background:rgba(167,139,250,0.2); color:var(--violet); }
-
-  .cab-icon{
-    font-size:34px;
-    z-index:1;
-    filter:drop-shadow(0 4px 10px rgba(0,0,0,0.35));
-  }
-
-  .cab-thumb{
-    width:100%;
-    aspect-ratio:1/1;
-    border-radius:14px;
-    overflow:hidden;
-    z-index:1;
-    background:rgba(0,0,0,0.2);
-  }
-  .cab-thumb img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    display:block;
-  }
-
-  .cab-title{
-    font-family:'Black Han Sans', sans-serif;
-    font-size:18px;
-    z-index:1;
-    line-height:1.3;
-  }
-
-  .cab-desc{
-    font-size:12.5px;
-    color:var(--cream-dim);
-    line-height:1.5;
-    z-index:1;
-    min-height:36px;
-  }
-
-  .cab-cta{
-    z-index:1;
-    margin-top:auto;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:5px;
-    font-weight:700;
-    font-size:13px;
-    padding:9px 0;
-    border-radius:11px;
-    color:var(--bg-deep);
-  }
-  .cta-coral{ background:var(--coral); }
-  .cta-mint{ background:var(--mint); }
-  .cta-yellow{ background:var(--yellow); }
-  .cta-violet{ background:var(--violet); }
-
-  /* ---------- STREAK STRIP ---------- */
-  .streak{
-    margin:36px 20px 0;
-    background:var(--bg-panel-2);
-    border:1px solid rgba(255,255,255,0.07);
-    border-radius:18px;
-    padding:18px 20px;
-    display:flex;
-    align-items:center;
-    gap:14px;
-  }
-  .streak-icon{
-    font-size:26px;
-    flex-shrink:0;
-  }
-  .streak-text b{
-    display:block;
-    font-size:14px;
-    margin-bottom:2px;
-  }
-  .streak-text span{
-    font-size:12px;
-    color:var(--cream-dim);
-  }
-
-  /* ---------- FOOTER ---------- */
-  footer{
-    text-align:center;
-    color:rgba(255,248,240,0.35);
-    font-size:11.5px;
-    margin-top:40px;
-    padding:0 20px;
-  }
+@keyframes twinkle{50%{opacity:.25}}
+.tw{animation:twinkle 3.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.tw{animation:none}.card,.cta{transition:none}html{scroll-behavior:auto}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .nav{display:none}
+  .grid{gap:12px}
+  .body{padding:12px}
+  .body h3{font-size:18px}
+  .body p{display:none}
+  .how{grid-template-columns:1fr}
+  section{padding:32px 0}
+}
 </style>
 </head>
 <body>
 
-<!-- 애드센스 상단 -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7807122304004914"
-     crossorigin="anonymous"></script>
-<!-- 두뇌 게임 모음-->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-7807122304004914"
-     data-ad-slot="1032708154"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
+<header class="top">
+  <div class="wrap">
+    <a class="logo display" href="/" aria-label="BRAIN GAMES 홈"><b>BRAIN</b> GAMES</a>
+    <nav class="nav" aria-label="게임 바로가기">
+      <a href="reaction.html">반응속도</a><a href="stroop.html">색깔 스트룹</a><a href="click.html">클릭 속도</a><a href="card.html">카드 짝맞추기</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <svg class="sky" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="glow" cx="78%" cy="45%" r="45%"><stop offset="0" stop-color="#5ee6f0" stop-opacity=".28"/><stop offset=".5" stop-color="#8f9cff" stop-opacity=".12"/><stop offset="1" stop-color="#1b0f28" stop-opacity="0"/></radialGradient>
+      <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bdf7ff"/><stop offset=".55" stop-color="#5ee6f0"/><stop offset="1" stop-color="#6b6ff0"/></linearGradient>
+      <linearGradient id="gem2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5dcff"/><stop offset="1" stop-color="#8f9cff"/></linearGradient>
+      <g id="star"><path d="M0-6 1.5-1.5 6 0 1.5 1.5 0 6-1.5 1.5-6 0-1.5-1.5Z" fill="#fff8f0"/></g>
+    </defs>
+    <rect width="1200" height="400" fill="url(#glow)"/>
+    <g fill="none" stroke="#8f9cff" stroke-opacity=".22">
+      <ellipse cx="930" cy="200" rx="230" ry="70" transform="rotate(-12 930 200)"/>
+      <ellipse cx="930" cy="200" rx="160" ry="160" stroke-dasharray="2 10"/>
+    </g>
+    <g transform="translate(930 200)">
+      <ellipse cx="0" cy="112" rx="70" ry="10" fill="#000" opacity=".25"/>
+      <path d="M0-90 52-30 0 80-52-30Z" fill="url(#gem)"/>
+      <path d="M0-90 52-30 0-14Z" fill="#fff" opacity=".45"/>
+      <path d="M-52-30 0-14 0 80Z" fill="#3b3fb0" opacity=".35"/>
+    </g>
+    <g transform="translate(1080 110) rotate(18)"><path d="M0-26 15-8 0 22-15-8Z" fill="url(#gem2)"/><path d="M0-26 15-8 0-3Z" fill="#fff" opacity=".5"/></g>
+    <g transform="translate(790 300) rotate(-14)"><path d="M0-20 12-6 0 18-12-6Z" fill="url(#gem)"/><path d="M0-20 12-6 0-2Z" fill="#fff" opacity=".5"/></g>
+    <circle cx="1146" cy="210" r="6" fill="#ffd23f"/><circle cx="742" cy="160" r="4" fill="#ff6b4a"/><circle cx="1040" cy="320" r="5" fill="#4ecdc4"/>
+    <g opacity=".85">
+      <use href="#star" x="640" y="70" class="tw"/><use href="#star" x="1150" y="60" class="tw" style="animation-delay:1s"/>
+      <use href="#star" x="860" y="40" transform="scale(1)" class="tw" style="animation-delay:2s"/><use href="#star" x="1110" y="350"/>
+      <use href="#star" x="700" y="360" class="tw" style="animation-delay:.5s"/><use href="#star" x="40" y="40" opacity=".5"/>
+    </g>
+    <g fill="#fff8f0" opacity=".5"><circle cx="560" cy="120" r="1.5"/><circle cx="600" cy="300" r="1.2"/><circle cx="980" cy="80" r="1.4"/><circle cx="820" cy="110" r="1"/><circle cx="1180" cy="280" r="1.3"/><circle cx="300" cy="30" r="1"/><circle cx="480" cy="370" r="1.2"/></g>
+  </svg>
+  <div class="wrap">
+    <span class="badge"><i></i>다운로드 없이 바로 시작</span>
+    <h1 class="display">1분이면 끝나는<br>두뇌 도전</h1>
+    <p>반응속도부터 기억력까지. 짧게 도전하고, 내 최고 기록을 넘어 보세요.</p>
+    <a class="cta" href="#games">게임 고르기 <span aria-hidden="true">↓</span></a>
+  </div>
+</div>
+
+<main>
+  <section id="games" class="wrap" aria-labelledby="games-h">
+    <div class="head"><h2 id="games-h" class="display">오늘의 게임</h2><span>모두 무료 · 4개</span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <div class="ad">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7807122304004914" data-ad-slot="1032708154" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+
+  <section class="wrap" aria-labelledby="how-h">
+    <div class="head"><h2 id="how-h" class="display">게임 소개</h2></div>
+    <div class="how">
+      <article><h3>반응속도 테스트</h3><p>화면이 초록색으로 바뀌는 순간 탭합니다. 5번 시도의 평균과 최고 기록을 밀리초(ms) 단위로 보여 줍니다.</p></article>
+      <article><h3>색깔 스트룹 테스트</h3><p>글자의 뜻이 아니라 글자의 색을 고르는 게임입니다. 30초 동안 20문제의 정답 수와 정확도를 기록합니다.</p></article>
+      <article><h3>클릭 속도 테스트</h3><p>5초 동안 최대한 빠르게 클릭하거나 탭합니다. 결과는 초당 클릭 수(CPS)로 표시됩니다.</p></article>
+      <article><h3>강아지 카드 짝맞추기</h3><p>뒤집힌 카드 16장 중 같은 그림 8쌍을 찾습니다. 걸린 시간과 시도 횟수가 기록됩니다.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="faq-h">
+    <div class="head"><h2 id="faq-h" class="display">자주 묻는 질문</h2></div>
+    <details><summary>설치나 회원가입이 필요한가요?</summary><p>아니요. 브라우저에서 바로 플레이할 수 있고, PC와 모바일 모두 지원합니다.</p></details>
+    <details><summary>기록은 어디에 저장되나요?</summary><p>최고 기록은 지금 사용 중인 브라우저에만 저장됩니다. 다른 기기나 브라우저에서는 보이지 않으며, 서버로 전송되지 않습니다.</p></details>
+    <details><summary>친구와 기록을 비교하려면요?</summary><p>게임이 끝나면 나오는 '기록 공유하기' 버튼으로 결과를 친구에게 보낼 수 있습니다.</p></details>
+    <details><summary>게임은 무료인가요?</summary><p>네, 모든 게임은 무료이며 광고 수익으로 운영됩니다.</p></details>
+  </section>
+
+  <section class="wrap" aria-labelledby="ig-h">
+    <div class="share">
+      <div>
+        <h2 id="ig-h" class="display">내 기록, 자랑해 보세요</h2>
+        <p>결과 화면을 캡처해 인스타그램에 올리고 @brain_play_studio를 태그해 주세요. 눈에 띄는 기록은 공식 계정에서 소개될 수 있어요.</p>
+      </div>
+      <a class="cta" href="https://www.instagram.com/brain_play_studio/" rel="noopener">인스타그램 보기</a>
+    </div>
+  </section>
+
+  <div class="ad">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7807122304004914" data-ad-slot="3175289832" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Brain play studio · 무료 두뇌 게임 모음</span>
+    <nav aria-label="사이트 정보"><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a><a href="contact.html">문의</a></nav>
+  </div>
+</footer>
+
 <script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
+{
+  const games=[
+    {id:'reaction',href:'reaction.html',name:'반응속도 테스트',desc:'초록색이 되는 순간 탭!',time:'약 30초',tag:'HOT',c:'var(--coral)',unit:'ms',
+     icon:'<circle cx="50" cy="56" r="34" fill="none" stroke="#fff8f0" stroke-width="7"/><rect x="42" y="10" width="16" height="10" rx="3" fill="#fff8f0"/><path d="M54 34 40 60h12l-6 22 18-30H52Z" fill="#ffd23f"/>'},
+    {id:'stroop',href:'stroop.html',name:'색깔 스트룹 테스트',desc:'글자 말고 색을 골라요',time:'30초',tag:'웃김',c:'var(--yellow)',unit:'점',
+     icon:'<rect x="8" y="22" width="84" height="56" rx="14" fill="none" stroke="#fff8f0" stroke-width="7"/><circle cx="34" cy="50" r="10" fill="#ff6b4a"/><circle cx="66" cy="50" r="10" fill="#4ecdc4"/>'},
+    {id:'click',href:'click.html',name:'클릭 속도 테스트',desc:'5초 동안 최대한 빠르게',time:'5초',tag:'NEW',c:'var(--mint)',unit:'CPS',
+     icon:'<path d="M30 14 74 54 54 58 66 84 56 88 44 62 30 76Z" fill="#fff8f0"/><path d="M78 16l-8 10M88 34l-12 4M60 8l-2 12" stroke="#4ecdc4" stroke-width="6" stroke-linecap="round"/>'},
+    {id:'card',href:'card.html',name:'강아지 카드 짝맞추기',desc:'같은 그림 8쌍 찾기',time:'1~2분',tag:'두뇌',c:'var(--violet)',unit:'초',
+     icon:'<rect x="10" y="20" width="38" height="56" rx="8" fill="#fff8f0" transform="rotate(-10 29 48)"/><rect x="52" y="20" width="38" height="56" rx="8" fill="#a78bfa" stroke="#fff8f0" stroke-width="5" transform="rotate(10 71 48)"/>'}
+  ];
+  // 최고기록: 3단계에서 각 게임이 localStorage('bg_best_<id>')에 저장하면 자동 표시
+  const best=id=>{try{return localStorage.getItem('bg_best_'+id)}catch(e){return null}};
+  const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  document.getElementById('grid').innerHTML=games.map(g=>{
+    const b=best(g.id);
+    return `<a class="card" href="${g.href}" style="--c:${g.c}">
+      <span class="thumb"><span class="tag">${g.tag}</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true">${g.icon}</svg>
+        <img src="images/${g.id}.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async" onerror="this.remove()">
+      </span>
+      <span class="body">
+        <h3 class="display">${g.name}</h3>
+        <p>${g.desc}</p>
+        <span class="meta">${b?`<span class="best">내 최고 ${esc(b)}${g.unit}</span>`:`<span>${g.time}</span>`}<span class="play">플레이 ▶</span></span>
+      </span></a>`}).join('');
+  if(!/rich-honey\.com$/.test(location.hostname)) document.documentElement.classList.add('preview');
+  else document.querySelectorAll('ins.adsbygoogle').forEach(()=>{(window.adsbygoogle=window.adsbygoogle||[]).push({})});
+}
 </script>
-
-  <div class="hero">
-    <img class="hero-bg" src="images/hero.webp" alt="극한 두뇌 대결">
-    <div class="hero-content">
-      <div class="hero-badge"><span class="dot"></span> 매일 새벽 오픈되는 미션</div>
-      <h1>극한 두뇌<br><span class="accent">대결</span></h1>
-      <p>당신의 뇌는 몇 초를 버틸까? 다운로드 없이 바로 시작</p>
-    </div>
-  </div>
-
-  <div class="section-label">
-    <span class="flame">🔥</span>
-    <h2>인기 게임</h2>
-    <span class="count">4개</span>
-  </div>
-
-  <div class="grid">
-
-    <a href="reaction.html" class="cab glow-coral">
-      <span class="cab-tag tag-hot">🔥 HOT</span>
-      <span class="cab-thumb"><img src="images/reaction.webp" alt="반응속도 테스트" loading="lazy"></span>
-      <span class="cab-title">반응속도 테스트</span>
-      <span class="cab-cta cta-coral">▶ 시작</span>
-    </a>
-
-    <a href="stroop.html" class="cab glow-yellow">
-      <span class="cab-tag tag-fun">😂 웃김</span>
-      <span class="cab-thumb"><img src="images/stroop.webp" alt="색깔 스트룹 테스트" loading="lazy"></span>
-      <span class="cab-title">색깔 스트룹 테스트</span>
-      <span class="cab-cta cta-yellow">▶ 시작</span>
-    </a>
-
-    <a href="click.html" class="cab glow-mint">
-      <span class="cab-tag tag-new">🆕 NEW</span>
-      <span class="cab-thumb"><img src="images/click.webp" alt="클릭 속도 테스트" loading="lazy"></span>
-      <span class="cab-title">클릭 속도 테스트</span>
-      <span class="cab-cta cta-mint">▶ 시작</span>
-    </a>
-
-    <a href="card.html" class="cab glow-violet">
-      <span class="cab-tag tag-brain">🧠 두뇌</span>
-      <span class="cab-thumb"><img src="images/card.webp" alt="강아지 카드 짝맞추기" loading="lazy"></span>
-      <span class="cab-title">강아지 카드 짝맞추기</span>
-      <span class="cab-cta cta-violet">▶ 시작</span>
-    </a>
-
-  </div>
-
-  <div class="streak">
-    <span class="streak-icon">🏆</span>
-    <div class="streak-text">
-      <b>점수 캡처해서 댓글로 자랑하기</b>
-      <span>상위 10% 나오면 인스타그램에 소개해드려요</span>
-    </div>
-  </div>
-
-  <!-- 애드센스 하단 -->
-  <div style="width:100%;max-width:720px;margin:32px auto 0;padding:0 20px;">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7807122304004914"
-       crossorigin="anonymous"></script>
-    <!-- KWAVE CUP 상단 -->
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-7807122304004914"
-         data-ad-slot="3175289832"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>
-         (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
-  </div>
-
-  <footer>© 2026 Brain play studio · 무료 두뇌 게임 모음<br><a href="about.html" style="color:inherit;margin:0 8px;">소개</a><a href="privacy.html" style="color:inherit;margin:0 8px;">개인정보처리방침</a><a href="contact.html" style="color:inherit;margin:0 8px;">문의</a></footer>
-
 </body>
 </html>
