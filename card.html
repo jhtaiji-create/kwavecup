@@ -110,7 +110,7 @@ body{font-family:'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;bac
   <span style="color:#ddd;">›</span>
   <span class="nav-title">🐾 강아지 카드 짝맞추기</span>
 </div>
-<div class="pb" id="pb">🏅 내 최고 기록: <b id="pb-val">-</b></div>
+<div class="pb" id="pb"><img class="game-icon" src="images/icon-card.webp" alt="카드 짝맞추기 아이콘" width="200" height="200" style="--gi:#a78bfa">🏅 내 최고 기록: <b id="pb-val">-</b></div>
 <script>
 function bgBest(id,unit,lower){const k="bg_best_"+id,el=document.getElementById("pb-val");let v=null;try{v=localStorage.getItem(k)}catch(e){}const show=()=>{el.textContent=v==null?"아직 없어요":v+unit};show();return n=>{const c=v==null?null:parseFloat(v);if(c==null||(lower?n<c:n>c)){v=String(n);try{localStorage.setItem(k,v)}catch(e){}show();return c!=null}return false}}
 const pbSave=bgBest("card","초",true);

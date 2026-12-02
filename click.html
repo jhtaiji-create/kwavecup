@@ -147,7 +147,7 @@ transition:opacity .28s,transform .28s;z-index:300;white-space:nowrap;}
   <span style="color:#ddd;">›</span>
   <h1 class="nav-title" style="margin:0;">🖱️ 클릭 속도 테스트</h1>
 </div>
-<div class="pb" id="pb">🏅 내 최고 기록: <b id="pb-val">-</b></div>
+<div class="pb" id="pb"><img class="game-icon" src="images/icon-click.webp" alt="클릭 속도 테스트 아이콘" width="200" height="200" style="--gi:#ff4f8b">🏅 내 최고 기록: <b id="pb-val">-</b></div>
 <script>
 function bgBest(id,unit,lower){const k="bg_best_"+id,el=document.getElementById("pb-val");let v=null;try{v=localStorage.getItem(k)}catch(e){}const show=()=>{el.textContent=v==null?"아직 없어요":v+unit};show();return n=>{const c=v==null?null:parseFloat(v);if(c==null||(lower?n<c:n>c)){v=String(n);try{localStorage.setItem(k,v)}catch(e){}show();return c!=null}return false}}
 const pbSave=bgBest("click","CPS",false);
