@@ -1,0 +1,114 @@
+/* BRAIN GAMES 게임 페이지 공통 테마 (마스코트 MAGIC BRAIN SPIRIT 스타일)
+   각 게임 페이지의 기존 <style> 뒤에 불러와 색과 질감만 덮어씁니다.
+   게임 규칙·스크립트·요소 구조는 바꾸지 않습니다. */
+@import url('https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap');
+
+:root{
+  --bg:#1b0f28;--bg2:#241432;--panel:#2e1a3f;--panel2:#3a2350;
+  --line:rgba(255,255,255,.10);--ink:#fff8f0;--dim:#cabfd6;
+  --aqua:#5ee6f0;--peri:#8f9cff;--violet:#a78bfa;
+  /* 기존 페이지 변수 재정의 */
+  --cream:#241432;--brown:#fff8f0;--brown-m:#cabfd6;--white:#2e1a3f;
+}
+
+html body{
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%,rgba(94,230,240,.10),transparent 70%),
+    radial-gradient(ellipse 60% 50% at 100% 100%,rgba(167,139,250,.10),transparent 70%),
+    linear-gradient(180deg,var(--bg) 0,var(--bg2) 100%) fixed;
+  color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+}
+
+/* 상단 브랜드 바 (메인과 동일) */
+html body .bg-top{position:sticky;top:0;z-index:50;width:100%;background:rgba(27,15,40,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+html body .bg-top-in{max-width:720px;margin:0 auto;height:52px;padding:0 16px;display:flex;align-items:center;gap:12px}
+html body .bg-logo{font-family:"Do Hyeon",sans-serif;font-size:21px;color:var(--ink);text-decoration:none;letter-spacing:.01em}
+html body .bg-logo b{color:var(--aqua);font-weight:400}
+html body .bg-games{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+html body .bg-games a{flex:none;color:var(--dim);text-decoration:none;font-size:13px;padding:7px 10px;border-radius:999px}
+html body .bg-games a:hover,html body .bg-games a[aria-current]{color:var(--ink);background:var(--panel)}
+@media(max-width:600px){html body .bg-games{display:none}}
+
+/* 홈 / 제목 줄 */
+html body .nav a{background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+html body .nav a:hover{border-color:var(--aqua)}
+html body .nav-title{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:22px;color:var(--ink)}
+html body .nav > span[style]{color:rgba(255,255,255,.25)!important}
+
+/* 내 최고 기록 */
+html body .pb{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--dim);font-size:14px}
+html body .pb::before{content:"";width:36px;height:40px;flex:none;background:url(../images/mascot.webp) center/cover;border-radius:12px}
+html body .pb b{color:var(--aqua)}
+
+/* 공통 패널 */
+html body .stat-box,html body .stat-card,html body .records,html body .time-bar-wrap,
+html body .info-bar,html body .result-card,html body .other-item,html body .modal{
+  background:linear-gradient(160deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);box-shadow:0 10px 30px -12px rgba(0,0,0,.6)
+}
+html body .stat-label,html body .info-label,html body .res-label,html body .ms-label,
+html body .cps-label,html body .time-label span{color:var(--dim)}
+html body .stat-value,html body .info-value,html body .res-val,html body .ms-value{color:var(--ink)}
+html body .info-value.correct,html body .res-val.g{color:#4ade80}
+html body .info-value.wrong,html body .res-val.r{color:#f87171}
+html body .record-item,html body .res-box,html body .modal-stat{background:rgba(255,255,255,.05);color:var(--dim)}
+html body .record-item span[style]{color:var(--dim)!important}
+html body .record-ms,html body .records-title,html body .result-title{color:var(--ink)}
+html body .rank-n{background:rgba(255,255,255,.1);color:var(--dim)}
+
+/* 버튼 */
+html body .btn-share{background:linear-gradient(135deg,#7ff0f6,var(--aqua));color:#10202a;box-shadow:0 8px 22px -8px rgba(94,230,240,.7)}
+html body .btn-home,html body .btn-retry,html body .btn-again{background:linear-gradient(135deg,#b6a4ff,#7c5cf0);color:#fff;box-shadow:0 8px 22px -8px rgba(124,92,240,.7)}
+html body .rank-badge{background:linear-gradient(135deg,rgba(94,230,240,.18),rgba(167,139,250,.22));color:var(--ink);border:1px solid rgba(94,230,240,.35);box-shadow:none}
+
+/* 다른 게임 */
+html body .other-title{color:var(--dim)}
+html body .other-name{color:var(--ink)}
+html body .other-arrow{color:var(--aqua)}
+html body .other-item:hover{border-color:var(--aqua)}
+
+html body .toast{background:rgba(46,26,63,.95);border:1px solid rgba(94,230,240,.4)}
+html body .site-links{color:var(--dim);opacity:1}
+
+/* ---------- 반응속도 ---------- */
+html body .arena{border:1px solid var(--line);box-shadow:0 18px 40px -16px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12)}
+html body .arena.wait{background:radial-gradient(circle at 50% 30%,#4a3470,#2e1a3f 75%)}
+html body .arena.ready{background:radial-gradient(circle at 50% 30%,#ffd76a,#e0942a 80%)}
+html body .arena.go{background:radial-gradient(circle at 50% 30%,#6ff0a0,#18b05a 80%)}
+html body .arena.early{background:radial-gradient(circle at 50% 30%,#ff8a8a,#d63a3a 80%)}
+html body .arena.result{background:radial-gradient(circle at 50% 30%,#7ff0f6,#3b7cd8 85%)}
+
+/* ---------- 클릭 속도 ---------- */
+html body .bar-bg{background:rgba(255,255,255,.08)}
+html body .bar-fill{background:linear-gradient(90deg,var(--aqua),var(--peri))}
+html body .time-label strong,html body .cps-big{color:var(--aqua)}
+html body .click-zone{background:radial-gradient(circle at 50% 30%,#7ff0f6,#3b7cd8 85%);box-shadow:0 18px 40px -14px rgba(94,230,240,.6);border:1px solid rgba(255,255,255,.15)}
+html body .click-zone.idle{background:radial-gradient(circle at 50% 30%,#4a3470,#2e1a3f 75%);box-shadow:0 18px 40px -16px rgba(0,0,0,.7)}
+html body .click-zone.done{background:radial-gradient(circle at 50% 30%,#b6a4ff,#6d4fe0 85%)}
+
+/* ---------- 색깔 스트룹 ---------- */
+/* 문제 카드는 글자 색 판별이 중요하므로 밝은 크리스털 카드로 유지 */
+html body .q-card{background:linear-gradient(160deg,#ffffff,#eef0ff);border:1px solid rgba(143,156,255,.5);box-shadow:0 0 0 4px rgba(94,230,240,.12),0 18px 40px -16px rgba(0,0,0,.7)}
+html body .q-card .q-instruction,html body .q-card .q-sub{color:#8a83a3}
+html body .q-card{--brown:#2e1a3f;--brown-m:#5b5277}
+html body .color-btn{border:1px solid rgba(255,255,255,.18)}
+html body .start-btn{background:linear-gradient(135deg,#7ff0f6,var(--aqua));color:#10202a;box-shadow:0 8px 22px -8px rgba(94,230,240,.7)}
+html body .accuracy-bar-bg{background:rgba(255,255,255,.08)}
+html body .accuracy-bar{background:linear-gradient(90deg,var(--aqua),#4ade80)}
+
+/* ---------- 카드 짝맞추기 ---------- */
+html body .hero{background:radial-gradient(ellipse at 50% 0%,rgba(94,230,240,.22),transparent 70%),linear-gradient(160deg,#3a2350,#241432);border:1px solid var(--line);border-radius:22px;margin-top:4px}
+html body .hero::before{opacity:.25}
+html body .hero-title h1{color:var(--ink);text-shadow:none;font-family:"Do Hyeon",sans-serif;font-weight:400;letter-spacing:0}
+html body .hero-title h1 em{color:var(--aqua)}
+html body .hero-sub{color:var(--dim)}
+html body .stat-icon.pink{background:linear-gradient(135deg,#f9a8d4,#db2777)}
+html body .stat-icon.blue{background:linear-gradient(135deg,#7ff0f6,#3b7cd8)}
+html body .stat-icon.green{background:linear-gradient(135deg,#86efac,#16a34a)}
+html body .play-btn{background:linear-gradient(135deg,#7ff0f6,var(--aqua));color:#10202a;box-shadow:0 8px 22px -8px rgba(94,230,240,.7)}
+html body .card-back{background-color:#4b3a8f;background-image:radial-gradient(circle at 30% 25%,rgba(127,240,246,.55),transparent 55%),linear-gradient(160deg,#6d5ae0,#2f2a7a);background-size:100% 100%;background-repeat:no-repeat;border:1px solid rgba(255,255,255,.18)}
+html body .card-front{background:#f4f2ff;border-color:#b9b2ff}
+html body .card.matched .card-front{background:linear-gradient(135deg,#d6fbfd,#a6eef3);border-color:var(--aqua)}
+html body .overlay{background:rgba(12,6,20,.65)}
+html body .modal h2{color:var(--ink);font-family:"Do Hyeon",sans-serif;font-weight:400}
