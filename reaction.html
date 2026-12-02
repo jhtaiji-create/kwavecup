@@ -164,7 +164,7 @@ body{
   <span style="color:#ddd;">›</span>
   <h1 class="nav-title" style="margin:0;">⚡ 반응속도 테스트</h1>
 </div>
-<div class="pb" id="pb"><img class="game-icon" src="images/icon-reaction.webp" alt="반응속도 테스트 아이콘" width="200" height="200" style="--gi:#7dff5a">🏅 내 최고 기록: <b id="pb-val">-</b></div>
+<div class="pb" id="pb"><img class="game-icon" src="images/icon-reaction.webp" alt="반응속도 테스트 아이콘" width="200" height="200" style="--gi:#7dff5a"><img class="ui-ic" src="images/ui-trophy.webp" alt="" width="128" height="128"> 내 최고 기록: <b id="pb-val">-</b></div>
 <script>
 function bgBest(id,unit,lower){const k="bg_best_"+id,el=document.getElementById("pb-val");let v=null;try{v=localStorage.getItem(k)}catch(e){}const show=()=>{el.textContent=v==null?"아직 없어요":v+unit};show();return n=>{const c=v==null?null:parseFloat(v);if(c==null||(lower?n<c:n>c)){v=String(n);try{localStorage.setItem(k,v)}catch(e){}show();return c!=null}return false}}
 const pbSave=bgBest("reaction","ms",true);
@@ -174,7 +174,7 @@ const pbSave=bgBest("reaction","ms",true);
 
   <div class="stats-row">
     <div class="stat-box">
-      <div class="stat-label">🏆 최고기록</div>
+      <div class="stat-label"><img class="ui-ic" src="images/ui-trophy.webp" alt="" width="128" height="128"> 최고기록</div>
       <div class="stat-value" id="best">-</div>
     </div>
     <div class="stat-box">
