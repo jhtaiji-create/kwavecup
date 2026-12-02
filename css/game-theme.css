@@ -108,7 +108,8 @@ html body .stat-icon.blue{background:linear-gradient(135deg,#7ff0f6,#3b7cd8)}
 html body .stat-icon.green{background:linear-gradient(135deg,#86efac,#16a34a)}
 html body .play-btn{background:linear-gradient(135deg,#7ff0f6,var(--aqua));color:#10202a;box-shadow:0 8px 22px -8px rgba(94,230,240,.7)}
 html body .card-back{background-color:#4b3a8f;background-image:radial-gradient(circle at 30% 25%,rgba(127,240,246,.55),transparent 55%),linear-gradient(160deg,#6d5ae0,#2f2a7a);background-size:100% 100%;background-repeat:no-repeat;border:1px solid rgba(255,255,255,.18)}
-html body .card-front{background:#f4f2ff;border-color:#b9b2ff}
-html body .card.matched .card-front{background:linear-gradient(135deg,#d6fbfd,#a6eef3);border-color:var(--aqua)}
+html body .card-front{background:#ece9fc;border-color:#b9b2ff;overflow:hidden;padding:0}
+html body .card-front img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+html body .card.matched .card-front{background:#ece9fc;border-color:var(--aqua);box-shadow:0 0 0 3px rgba(94,230,240,.45),0 0 18px rgba(94,230,240,.55)}
 html body .overlay{background:rgba(12,6,20,.65)}
 html body .modal h2{color:var(--ink);font-family:"Do Hyeon",sans-serif;font-weight:400}

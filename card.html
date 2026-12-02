@@ -169,6 +169,7 @@ const pbSave=bgBest("card","초",true);
 <div class="toast" id="toast"></div>
 <script>
 const EMOJIS=['🐶','🐱','🦊','🐰','🐻','🐼','🐨','🦁'];
+const CARD_IMG={'🐶':['dog','강아지'],'🐱':['cat','고양이'],'🦊':['fox','여우'],'🐰':['rabbit','토끼'],'🐻':['bear','곰'],'🐼':['panda','판다'],'🐨':['koala','코알라'],'🦁':['lion','사자']};
 let flipped=[],matchedCount=0,moves=0,seconds=0,timerInterval=null,gameStarted=false,locked=false;
 function shuffle(arr){return[...arr,...arr].sort(()=>Math.random()-.5);}
 function fmt(s){return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}
@@ -176,7 +177,7 @@ function startTimer(){if(timerInterval)return;timerInterval=setInterval(()=>{sec
 function stopTimer(){clearInterval(timerInterval);timerInterval=null;}
 function syncStats(){document.getElementById('moves').textContent=moves;document.getElementById('matched').textContent=`${matchedCount}/8`;}
 function getRank(m,s){if(m<=14&&s<=30)return'⭐⭐⭐ 천재 강아지 탐정!';if(m<=20&&s<=60)return'⭐⭐ 훌륭한 기억력!';if(m<=30)return'⭐ 좋은 실력이에요!';return'🐾 연습하면 더 잘할 수 있어요!';}
-function buildGrid(){const grid=document.getElementById('grid');grid.innerHTML='';shuffle(EMOJIS).forEach(emoji=>{const card=document.createElement('div');card.className='card';card.dataset.emoji=emoji;card.innerHTML=`<div class="card-inner"><div class="card-face card-back"></div><div class="card-face card-front">${emoji}</div></div>`;card.addEventListener('click',()=>onFlip(card));grid.appendChild(card);});}
+function buildGrid(){const grid=document.getElementById('grid');grid.innerHTML='';shuffle(EMOJIS).forEach(emoji=>{const card=document.createElement('div');card.className='card';card.dataset.emoji=emoji;card.innerHTML=`<div class="card-inner"><div class="card-face card-back"></div><div class="card-face card-front"><img src="images/card-${CARD_IMG[emoji][0]}.webp" alt="${CARD_IMG[emoji][1]}" width="256" height="256" draggable="false"></div></div>`;card.addEventListener('click',()=>onFlip(card));grid.appendChild(card);});}
 function onFlip(card){if(locked)return;if(card.classList.contains('flipped')||card.classList.contains('matched'))return;if(!gameStarted){gameStarted=true;startTimer();}card.classList.add('flipped');flipped.push(card);if(flipped.length===2){moves++;syncStats();locked=true;const[a,b]=flipped;if(a.dataset.emoji===b.dataset.emoji){setTimeout(()=>{a.classList.add('matched');b.classList.add('matched');a.classList.remove('flipped');b.classList.remove('flipped');flipped=[];locked=false;matchedCount++;syncStats();if(matchedCount===8)onClear();},480);}else{setTimeout(()=>{a.classList.remove('flipped');b.classList.remove('flipped');flipped=[];locked=false;},900);}}}
 function onClear(){stopTimer();document.getElementById('res-time').textContent=fmt(seconds);document.getElementById('res-moves').textContent=moves+'번';document.getElementById('rank-msg').textContent=(pbSave(seconds)?'🎉 신기록! ':'')+getRank(moves,seconds);setTimeout(()=>document.getElementById('overlay').classList.add('show'),350);}
 function closeModal(){document.getElementById('overlay').classList.remove('show');resetGame();}
