@@ -179,7 +179,7 @@ const pbSave=bgBest("click","CPS",false);
   </div>
 
   <button class="click-zone idle" id="click-zone" onclick="onZoneClick()">
-    <div class="click-emoji" id="zone-emoji">🖱️</div>
+    <div class="click-emoji" id="zone-emoji"><img class="start-icon" src="images/icon-click.webp" alt="" width="200" height="200" style="--gi:#ff4f8b"></div>
     <div class="click-text" id="zone-text">탭해서 시작!</div>
     <div class="click-sub" id="zone-sub">5초 동안 최대한 빠르게 클릭하세요</div>
   </button>
@@ -199,9 +199,9 @@ const pbSave=bgBest("click","CPS",false);
   <div class="other-games">
     <div class="other-title">다른 게임도 해보세요 👇</div>
     <div class="other-list">
-      <a class="other-item" href="reaction.html"><span class="other-icon">⚡</span><span class="other-name">반응속도 테스트</span><span class="other-arrow">›</span></a>
-      <a class="other-item" href="stroop.html"><span class="other-icon">🎨</span><span class="other-name">색깔 스트룹 테스트</span><span class="other-arrow">›</span></a>
-      <a class="other-item" href="card.html"><span class="other-icon">🐾</span><span class="other-name">강아지 카드 짝맞추기</span><span class="other-arrow">›</span></a>
+      <a class="other-item" href="reaction.html"><span class="other-icon"><img src="images/icon-reaction.webp" alt="" width="200" height="200"></span><span class="other-name">반응속도 테스트</span><span class="other-arrow">›</span></a>
+      <a class="other-item" href="stroop.html"><span class="other-icon"><img src="images/icon-stroop.webp" alt="" width="200" height="200"></span><span class="other-name">색깔 스트룹 테스트</span><span class="other-arrow">›</span></a>
+      <a class="other-item" href="card.html"><span class="other-icon"><img src="images/icon-card.webp" alt="" width="200" height="200"></span><span class="other-name">강아지 카드 짝맞추기</span><span class="other-arrow">›</span></a>
     </div>
   </div>
 
@@ -320,7 +320,7 @@ function resetGame(){
   cancelAnimationFrame(raf);
   state = 'idle'; clicks = 0;
   zone.className = 'click-zone idle';
-  emojiEl.textContent = '🖱️';
+  emojiEl.innerHTML = '<img class="start-icon" src="images/icon-click.webp" alt="" width="200" height="200" style="--gi:#ff4f8b">';
   textEl.textContent  = '탭해서 시작!';
   subEl.textContent   = '5초 동안 최대한 빠르게 클릭하세요';
   barEl.style.width   = '100%';

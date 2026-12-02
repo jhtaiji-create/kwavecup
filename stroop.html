@@ -206,7 +206,7 @@ const pbSave=bgBest("stroop","점",false);
 
   <div class="q-card" id="q-card">
     <div class="start-overlay" id="start-overlay">
-      <div style="font-size:42px;">🎨</div>
+      <img class="start-icon" src="images/icon-stroop.webp" alt="" width="200" height="200" style="--gi:#ffd84f">
       <div style="font-size:17px;font-weight:900;color:var(--brown);">색깔 스트룹 테스트</div>
       <div style="font-size:13px;color:#999;text-align:center;line-height:1.6;">
         글자의 <strong>색깔</strong>을 선택하세요<br>
@@ -244,9 +244,9 @@ const pbSave=bgBest("stroop","점",false);
   <div class="other-games">
     <div class="other-title">다른 게임도 해보세요 👇</div>
     <div class="other-list">
-      <a class="other-item" href="reaction.html"><span class="other-icon">⚡</span><span class="other-name">반응속도 테스트</span><span class="other-arrow">›</span></a>
-      <a class="other-item" href="click.html"><span class="other-icon">🖱️</span><span class="other-name">클릭 속도 테스트</span><span class="other-arrow">›</span></a>
-      <a class="other-item" href="card.html"><span class="other-icon">🐾</span><span class="other-name">강아지 카드 짝맞추기</span><span class="other-arrow">›</span></a>
+      <a class="other-item" href="reaction.html"><span class="other-icon"><img src="images/icon-reaction.webp" alt="" width="200" height="200"></span><span class="other-name">반응속도 테스트</span><span class="other-arrow">›</span></a>
+      <a class="other-item" href="click.html"><span class="other-icon"><img src="images/icon-click.webp" alt="" width="200" height="200"></span><span class="other-name">클릭 속도 테스트</span><span class="other-arrow">›</span></a>
+      <a class="other-item" href="card.html"><span class="other-icon"><img src="images/icon-card.webp" alt="" width="200" height="200"></span><span class="other-name">강아지 카드 짝맞추기</span><span class="other-arrow">›</span></a>
     </div>
   </div>
 
@@ -376,7 +376,7 @@ function resetGame(){
   resCard.style.display=btnRow.style.display='none';
   colorGrid.style.display='none';
   qCard.innerHTML=`<div class="start-overlay" id="start-overlay">
-    <div style="font-size:42px;">🎨</div>
+    <img class="start-icon" src="images/icon-stroop.webp" alt="" width="200" height="200" style="--gi:#ffd84f">
     <div style="font-size:17px;font-weight:900;color:var(--brown);">색깔 스트룹 테스트</div>
     <div style="font-size:13px;color:#999;text-align:center;line-height:1.6;">글자의 <strong>색깔</strong>을 선택하세요<br>글자의 내용이 아닙니다!</div>
     <button class="start-btn" onclick="startGame()">▶ 시작하기</button>
