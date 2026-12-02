@@ -39,6 +39,11 @@ html body .nav > span[style]{color:rgba(255,255,255,.25)!important}
 /* 내 최고 기록 */
 html body .pb{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--dim);font-size:14px}
 html body .pb::before{content:"";width:36px;height:40px;flex:none;background:url(../images/mascot.webp) center/cover;border-radius:12px}
+html body .pb:has(.game-icon)::before{display:none}
+html body .pb .game-icon{width:88px;height:88px;flex:none;border-radius:24px;object-fit:cover;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 0 3px color-mix(in srgb,var(--gi) 25%,transparent),0 0 26px color-mix(in srgb,var(--gi) 45%,transparent);animation:giFloat 3.2s ease-in-out infinite}
+@keyframes giFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){html body .pb .game-icon{animation:none}}
+@media (max-width:480px){html body .pb .game-icon{width:76px;height:76px;border-radius:20px}}
 html body .pb b{color:var(--aqua)}
 
 /* 공통 패널 */
